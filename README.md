@@ -1,7 +1,10 @@
 # CODSOFT_TASKSNO-1-Rule-based-Chat-bot
 🤖 Rule-Based Chatbot
+
 A simple and elegant rule-based chatbot built using Python, Flask, HTML, CSS, and JavaScript. The chatbot uses predefined keywords and patterns to identify user intent and return an appropriate response.
+
 Note: This project does not use an AI API or machine-learning model. It demonstrates the basic concepts of Natural Language Processing (NLP), pattern matching, intent detection, and conversational flow.
+
 ✨ Features
 💬 Interactive chatbot interface
 🎨 Clean, modern, Claude-inspired UI
@@ -16,6 +19,8 @@ Note: This project does not use an AI API or machine-learning model. It demonstr
 📱 Responsive design
 ⚡ Flask REST API
 🚫 No external AI API required
+
+
 🛠️ Tech Stack
 Frontend
 HTML5
@@ -31,6 +36,9 @@ Pattern matching
 Intent detection
 Predefined responses
 Fallback responses
+
+
+
 📂 Project Structure
 rule-based-chatbot/
 │
@@ -45,6 +53,8 @@ rule-based-chatbot/
 └── static/
     ├── style.css
     └── script.js
+
+    
 🔄 How It Works
 The chatbot follows this flow:
 User enters a message
@@ -64,6 +74,8 @@ Predefined response selected
 JSON response returned
         ↓
 Response displayed in chatbot
+
+
 🧠 Example
 If the user enters:
 Hello
