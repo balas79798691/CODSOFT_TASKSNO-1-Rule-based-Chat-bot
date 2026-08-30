@@ -1,93 +1,132 @@
-# 🤖 Rule-Based Chatbot
+# Rule-Based Chatbot
 
-A simple and elegant rule-based chatbot built using **Python, Flask, HTML, CSS, and JavaScript**.
+A beginner-friendly full-stack chatbot that uses predefined patterns and rules instead of an AI API.
 
-The chatbot uses predefined keywords and patterns to identify the user's intent and provide an appropriate response. This project demonstrates the basic concepts of **Natural Language Processing (NLP), pattern matching, intent detection, and conversational flow**.
-
-> **Note:** This project does not use any external AI API or machine-learning model. All responses are generated using predefined rules.
-
----
-
-## ✨ Features
-
-- 💬 Interactive chatbot interface
-- 🎨 Modern and elegant Claude-inspired UI
-- 🧠 Rule-based response system
-- 🔎 Keyword and phrase matching
-- 🏷️ Basic intent detection
-- ⌨️ Enter-to-send functionality
-- 💡 Suggested questions
-- ⏳ Typing indicator
-- 🆕 New Chat option
-- 📱 Responsive design
-- ⚡ Flask backend API
-- 🚫 No external AI API required
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-
-### Backend
+## Tech stack
 
 - Python
 - Flask
+- HTML
+- CSS
+- JavaScript
+- Basic NLP/text normalization
+- Keyword and phrase matching
 
-### NLP Concepts
+## Project flow
 
-- Text normalization
-- Keyword matching
-- Pattern matching
-- Intent detection
-- Predefined responses
-- Fallback responses
+Browser UI
+→ JavaScript `fetch()`
+→ Flask `/api/chat`
+→ text normalization
+→ rule matching
+→ intent detection
+→ predefined response
+→ JSON response
+→ chatbot UI
 
----
+## Run on macOS
 
-## 📂 Project Structure
+### 1. Open the project in VS Code
+
+Open the `rule-based-chatbot` folder.
+
+### 2. Open VS Code Terminal
+
+Use **Terminal → New Terminal**.
+
+### 3. Check Python
+
+```bash
+python3 --version
+```
+
+### 4. Create a virtual environment
+
+```bash
+python3 -m venv venv
+```
+
+### 5. Activate it
+
+```bash
+source venv/bin/activate
+```
+
+Your terminal should now show `(venv)`.
+
+### 6. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 7. Start Flask
+
+```bash
+python3 app.py
+```
+
+You should see:
 
 ```text
-rule-based-chatbot/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── templates/
-│   └── index.html
-│
-└── static/
-    ├── style.css
-    └── script.js        ↓
-Text normalization
-        ↓
-Pattern matching
-        ↓
-Intent detection
-        ↓
-Predefined response selected
-        ↓
-JSON response returned
-        ↓
-Response displayed in chatbot
+Running on http://127.0.0.1:5000
+```
 
+### 8. Open the website
 
-🧠 Example
-If the user enters:
-Hello
-The chatbot converts the message to lowercase:
-hello
-It then checks the predefined rules:
-Does "hello" match a greeting pattern?
-        ↓
-       YES
-        ↓
-Greeting intent detected
-        ↓
-"Hello! How can I help you today?"
+Open this exact address in your browser:
+
+http://127.0.0.1:5000
+
+## IMPORTANT
+
+Do **not** use VS Code Live Server for this project.
+
+Live Server can display the HTML/CSS/JavaScript, but it does not run the Python Flask backend. Therefore `/api/chat` will not work when the page is opened through Live Server.
+
+Always start Flask with:
+
+```bash
+python3 app.py
+```
+
+and open:
+
+```text
+http://127.0.0.1:5000
+```
+
+## If port 5000 is busy
+
+Stop the old Flask process with `Ctrl + C`.
+
+Then run:
+
+```bash
+lsof -i :5000
+```
+
+If another process is using it, close that process or change the port in `app.py`.
+
+## Stop the server
+
+In the VS Code terminal press:
+
+```text
+Ctrl + C
+```
+
+## Add new rules
+
+Open `app.py` and add another intent inside `RULES`.
+
+Example:
+
+```python
+"college": {
+    "patterns": ["college", "university", "campus"],
+    "responses": [
+        "I can answer basic predefined questions about a college."
+    ]
+}
+```
